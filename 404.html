@@ -1,0 +1,8 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Isa Villalobos</title><meta name="viewport" content="width=device-width,initial-scale=1">
+<script>
+// Old links such as isavill.space/beurre open the matching case study; anything else opens the home page
+const base=location.hostname.endsWith('github.io')?'/'+location.pathname.split('/')[1]+'/':'/';
+const slug=location.pathname.slice(base.length).replace(/\/$|\.html$/g,'');
+location.replace(base+(/^[a-z-]+$/.test(slug)?'#'+slug:''));
+</script></head><body><p><a href="/">Go to the home page</a></p></body></html>
