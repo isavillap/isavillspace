@@ -3,7 +3,7 @@
 const CITIES=[['SJO','America/Costa_Rica',[9.93,-84.08]],['上海','Asia/Shanghai',[31.2,121.5]],['香港','Asia/Hong_Kong',[22.3,114.2]],['NYC','America/New_York',[40.7,-74]],['MIA','America/New_York',[25.8,-80.2]]];let city=+(store.get('isa-place')??0);if(!CITIES[city])city=0;
 const clock=tz=>new Intl.DateTimeFormat('en-GB',{timeZone:tz,hour:'2-digit',minute:'2-digit'}).format(new Date()),phase=h=>h<5?'night':h<7.5?'dawn':h<17?'day':h<19.5?'dusk':'night';
 $('#cities').innerHTML=CITIES.map((c,i)=>`<button data-i="${i}"><b>${c[0]}</b><time></time></button>`).join('');
-function sky(){const[h,m]=clock(CITIES[city][1]).split(':').map(Number),H=h+m/60,p=phase(H);$$('#cities button').forEach((b,i)=>{b.lastChild.textContent=clock(CITIES[i][1]);b.ariaPressed=i===city});Scene.sky(CITIES[city][2]);if(R.dataset.sky!==p){R.dataset.sky=p;Scene.paint&&started&&Scene.paint()}}
+function sky(){const[h,m]=clock(CITIES[city][1]).split(':').map(Number),H=h+m/60,p=phase(H);$$('#cities button').forEach((b,i)=>{b.lastChild.textContent=clock(CITIES[i][1]);b.ariaPressed=i===city});Scene.sky(CITIES[city][2]);const ic=`favicon-${/day|dawn/.test(p)?'day':'night'}.png`,il=$('#icon');if(il.getAttribute('href')!==ic)il.href=ic;if(R.dataset.sky!==p){R.dataset.sky=p;Scene.paint&&started&&Scene.paint()}}
 let started=false;sky();Scene.start();started=true;setInterval(sky,5000);
 $('#cities').onclick=e=>{const b=e.target.closest('button');if(!b)return;city=+b.dataset.i;store.set('isa-place',city);sky();pluck(city*2)};
 
